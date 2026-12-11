@@ -10,5 +10,10 @@ class Usuario(models.Model):
         return self.nome
 
 class Chamado(models.Model):
-    titulo = models.CharField(max_lenght=150)
+    titulo = models.CharField(max_length=150)
     descricao = models.TextField()
+    usuario = models.ForeignKey(Usuario, 
+    on_delete=models.CASCADE, related_name='chamados')
+
+    def __str__(self):
+        return self.titulo
