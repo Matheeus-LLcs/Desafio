@@ -14,6 +14,17 @@ class Chamado(models.Model):
     descricao = models.TextField()
     usuario = models.ForeignKey(Usuario, 
     on_delete=models.CASCADE, related_name='chamados')
+    
+    STATUS_CHOICES = (
+        ('pendente', 'Pendente'),
+        ('em_processo', 'Em processo'),
+        ('entregue', 'Entregue'),
+    )
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='pendente'
+    )
 
     def __str__(self):
         return self.titulo
