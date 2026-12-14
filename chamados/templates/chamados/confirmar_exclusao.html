@@ -1,0 +1,44 @@
+{% extends "chamados/base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-danger text-white">
+            <h3 class="mb-0">Excluir Chamado</h3>
+        </div>
+
+        <div class="card-body">
+
+            <p class="fs-5">
+                Tem certeza que deseja excluir este chamado?
+            </p>
+
+            <div class="alert alert-warning">
+                <strong>Título:</strong> {{ chamado.titulo }} <br>
+                <strong>Usuário:</strong> {{ chamado.usuario.nome }} <br>
+                <strong>Status:</strong> {{ chamado.get_status_display }}
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    Confirmar Exclusão
+                </button>
+
+                <a href="{% url 'lista_chamados' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

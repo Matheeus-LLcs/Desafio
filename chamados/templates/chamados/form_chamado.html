@@ -5,25 +5,47 @@
 
     <h1 class="text-center mb-4">Novo Chamado</h1>
 
+    {% if erro %}
+        <div class="alert alert-danger">
+            {{ erro }}
+        </div>
+    {% endif %}
+
     <form method="POST">
         {% csrf_token %}
 
         <div class="mb-3">
             <label for="titulo" class="form-label">Título</label>
-            <input type="text" name="titulo" id="titulo" class="form-control" required>
+            <input
+                type="text"
+                name="titulo"
+                id="titulo"
+                class="form-control"
+                value="{{ titulo|default:'' }}"
+                required
+            >
         </div>
 
         <div class="mb-3">
             <label for="descricao" class="form-label">Descrição</label>
-            <textarea name="descricao" id="descricao" class="form-control" rows="4" required></textarea>
+            <textarea
+                name="descricao"
+                id="descricao"
+                class="form-control"
+                rows="4"
+                required
+            >{{ descricao|default:'' }}</textarea>
         </div>
 
         <div class="mb-3">
             <label for="usuario" class="form-label">Usuário</label>
             <select name="usuario" id="usuario" class="form-select" required>
                 <option value="">Selecione um usuário</option>
+
                 {% for usuario in usuarios %}
-                <option value="{{ usuario.id }}">{{ usuario.nome }}</option>
+                    <option value="{{ usuario.id }}">
+                        {{ usuario.nome }}
+                    </option>
                 {% endfor %}
             </select>
         </div>
@@ -31,6 +53,10 @@
         <button type="submit" class="btn btn-primary">
             Cadastrar Chamado
         </button>
+
+        <a href="{% url 'lista_chamados' %}" class="btn btn-secondary">
+            Cancelar
+        </a>
 
     </form>
 

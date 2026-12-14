@@ -6,6 +6,12 @@
 
     <h1 class="text-center mb-4">Editar Chamado</h1>
 
+    {% if erro %}
+        <div class="alert alert-danger">
+            {{ erro }}
+        </div>
+    {% endif %}
+
     <form method="POST">
         {% csrf_token %}
 
@@ -17,7 +23,7 @@
                 name="titulo"
                 id="titulo"
                 class="form-control"
-                value="{{ chamado.titulo }}"
+                value="{{ titulo|default:chamado.titulo }}"
                 required
             >
         </div>
@@ -31,25 +37,23 @@
                 class="form-control"
                 rows="4"
                 required
-            >{{ chamado.descricao }}</textarea>
+            >{{ descricao|default:chamado.descricao }}</textarea>
         </div>
 
         <div class="mb-3">
             <label for="usuario" class="form-label">Usuário</label>
 
             <select name="usuario" id="usuario" class="form-select" required>
+                <option value="">Selecione um usuário</option>
 
                 {% for usuario in usuarios %}
-
-                <option
-                    value="{{ usuario.id }}"
-                    {% if usuario.id == chamado.usuario.id %}selected{% endif %}
-                >
-                    {{ usuario.nome }}
-                </option>
-
+                    <option
+                        value="{{ usuario.id }}"
+                        {% if usuario_selecionado|default:chamado.usuario.id|stringformat:"s" == usuario.id|stringformat:"s" %}selected{% endif %}
+                    >
+                        {{ usuario.nome }}
+                    </option>
                 {% endfor %}
-
             </select>
         </div>
 
@@ -57,18 +61,14 @@
             <label for="status" class="form-label">Status</label>
 
             <select name="status" id="status" class="form-select" required>
-
                 {% for valor, nome in chamado.STATUS_CHOICES %}
-
-                <option
-                    value="{{ valor }}"
-                    {% if valor == chamado.status %}selected{% endif %}
-                >
-                    {{ nome }}
-                </option>
-
+                    <option
+                        value="{{ valor }}"
+                        {% if status_selecionado|default:chamado.status == valor %}selected{% endif %}
+                    >
+                        {{ nome }}
+                    </option>
                 {% endfor %}
-
             </select>
         </div>
 

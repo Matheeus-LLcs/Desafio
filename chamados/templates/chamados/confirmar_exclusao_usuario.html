@@ -1,0 +1,49 @@
+{% extends "chamados/base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-danger text-white">
+            <h3 class="mb-0">Excluir Usuário</h3>
+        </div>
+
+        <div class="card-body">
+
+            <p class="fs-5">
+                Tem certeza de que deseja excluir este usuário?
+            </p>
+
+            <div class="alert alert-warning">
+                <strong>Nome:</strong> {{ usuario.nome }}<br>
+                <strong>E-mail:</strong> {{ usuario.email }}<br>
+                <strong>Setor:</strong> {{ usuario.setor }}
+            </div>
+
+            <div class="alert alert-danger">
+                Atenção: os chamados vinculados a este usuário também serão excluídos!
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    Confirmar Exclusão
+                </button>
+
+                <a href="{% url 'lista_usuarios' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

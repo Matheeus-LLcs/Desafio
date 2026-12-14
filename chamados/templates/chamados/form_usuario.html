@@ -1,0 +1,68 @@
+{% extends "chamados/base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0">Cadastrar Usuário</h3>
+        </div>
+
+        <div class="card-body">
+
+            {% if erro %}
+                <div class="alert alert-danger">
+                    {{ erro }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Nome</label>
+                    <input type="text"
+                           name="nome"
+                           class="form-control"
+                           value="{{ nome|default:'' }}"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">E-mail</label>
+                    <input type="email"
+                           name="email"
+                           class="form-control"
+                           value="{{ email|default:'' }}"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Setor</label>
+                    <input type="text"
+                           name="setor"
+                           class="form-control"
+                           value="{{ setor|default:'' }}"
+                           required>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Cadastrar
+                </button>
+
+                <a href="{% url 'lista_usuarios' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
