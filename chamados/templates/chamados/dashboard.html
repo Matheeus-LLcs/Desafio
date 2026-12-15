@@ -1,0 +1,135 @@
+{% extends "chamados/base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Dashboard</h2>
+        <p class="text-muted mb-0">Visão geral do suporte técnico</p>
+    </div>
+
+    <a href="{% url 'cadastrar_chamado' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i>
+        Novo Chamado
+    </a>
+</div>
+
+<!-- Indicadores -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted mb-2">Total de chamados</div>
+                <h2 class="fw-bold">{{ total_chamados }}</h2>
+                <i class="bi bi-ticket-detailed text-primary fs-3"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted mb-2">Pendentes</div>
+                <h2 class="fw-bold text-warning">{{ pendentes }}</h2>
+                <i class="bi bi-clock-history text-warning fs-3"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted mb-2">Em andamento</div>
+                <h2 class="fw-bold text-info">{{ em_processo }}</h2>
+                <i class="bi bi-arrow-repeat text-info fs-3"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted mb-2">Concluídos</div>
+                <h2 class="fw-bold text-success">{{ entregues }}</h2>
+                <i class="bi bi-check-circle text-success fs-3"></i>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Chamados recentes -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white py-3">
+        <h5 class="fw-bold mb-0">Chamados recentes</h5>
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Título</th>
+                        <th>Usuário</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for chamado in chamados_recentes %}
+
+                    <tr>
+                        <td>{{ chamado.titulo }}</td>
+                        <td>{{ chamado.usuario.nome }}</td>
+
+                        <td>
+                            {% if chamado.status == 'pendente' %}
+                                <span class="badge bg-warning text-dark">Pendente</span>
+                            {% elif chamado.status == 'em_processo' %}
+                                <span class="badge bg-info text-dark">Em andamento</span>
+                            {% else %}
+                                <span class="badge bg-success">Concluído</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a href="{% url 'visualizar_chamado' chamado.id %}" class="btn btn-sm btn-outline-primary">
+                                Visualizar
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">
+                            Nenhum chamado cadastrado.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+        <div class="text-end">
+            <a href="{% url 'lista_chamados' %}" class="btn btn-outline-primary btn-sm">
+                Ver todos os chamados
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

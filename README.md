@@ -121,6 +121,20 @@ python manage.py test chamados
 
 Desenvolver uma aplicação web completa utilizando o framework Django, aplicando conceitos de programação, banco de dados, operações CRUD, relacionamentos entre modelos, validações e desenvolvimento de interfaces web.
 
+## 🤖 Uso de Inteligência Artificial
+
+Durante o desenvolvimento do Auxilium Technicum, foi utilizada Inteligência Artificial (ChatGPT) como ferramenta de apoio ao aprendizado e à construção do projeto.
+
+A IA auxiliou em atividades como:
+
+- Esclarecimento de dúvidas sobre Python e Django.
+- Orientação na implementação das funcionalidades.
+- Identificação e correção de erros.
+- Apoio na estruturação dos templates HTML e na estilização com Bootstrap.
+- Sugestões de melhorias na organização e na interface do sistema.
+
+A utilização da IA ocorreu como apoio ao processo de desenvolvimento, contribuindo para o aprendizado e para a resolução de problemas durante a construção da aplicação.
+
 ---
 
 **Auxilium Technicum — Organização e eficiência no suporte técnico.**

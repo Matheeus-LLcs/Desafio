@@ -3,6 +3,25 @@ from .models import Chamado, Usuario
 from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
 
+def dashboard(request):
+    total_chamados = Chamado.objects.count()
+
+    pendentes = Chamado.objects.filter(status='pendente').count()
+
+    em_processo = Chamado.objects.filter(status='em_processo').count()
+
+    entregues = Chamado.objects.filter(status='entregue').count()
+
+    chamados_recentes = Chamado.objects.all().order_by('-id')[:5]
+
+    return render(request, 'chamados/dashboard.html', {
+        'total_chamados': total_chamados,
+        'pendentes': pendentes,
+        'em_processo': em_processo,
+        'entregues': entregues,
+        'chamados_recentes': chamados_recentes,
+    })
+
 
 def lista_chamados(request):
     chamados = Chamado.objects.all()
